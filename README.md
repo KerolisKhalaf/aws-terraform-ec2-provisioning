@@ -1,41 +1,119 @@
 # AWS Infrastructure Provisioning with Terraform
 
-This repository contains Terraform configuration files to automate the deployment of a basic, secure, and scalable infrastructure on AWS. 
+Terraform-based AWS infrastructure provisioning project that automates the deployment of a secure EC2 environment using Infrastructure as Code (IaC) principles.
 
-## 🏗️ Architecture Diagrams
-Here is a high-level look at what we are building:
-[User Request] ---> [Internet Gateway] ---> [Security Group (Ports: 22, 80)] ---> [EC2 Instance (Ubuntu)]
-|
-[IAM ReadOnly Role]
-## 🚀 Resources Created
-- **EC2 Instance:** Ubuntu Server driven by configurable variables.
-- **Security Group:** Configured with inbound rules for SSH (22) and HTTP (80).
-- **IAM Basics:** EC2 Instance Profile with AmazonS3ReadOnlyAccess policy attached.
-- **Input Variables:** Region, and Instance type configuration.
-- **Outputs:** Public IP address of the deployed EC2 instance.
+---
 
-## 🛠️ Step-by-Step Commands
+## Technologies Used
 
-Follow these steps to initialize and deploy the infrastructure:
+- Terraform
+- AWS EC2
+- AWS IAM
+- AWS Security Groups
+
+---
+
+## Architecture Overview
+
+```text
+User Request
+     ↓
+Internet Gateway
+     ↓
+Security Group (SSH/HTTP)
+     ↓
+EC2 Instance (Ubuntu)
+     ↓
+IAM Role (S3 ReadOnly Access)
+```
+
+---
+
+## Infrastructure Components
+
+### EC2 Instance
+- Ubuntu-based EC2 instance
+- Configurable instance type using Terraform variables
+
+### Security Group
+- SSH access on port 22
+- HTTP access on port 80
+
+### IAM Configuration
+- IAM Role attached to EC2
+- AmazonS3ReadOnlyAccess policy
+
+### Terraform Features
+- Reusable input variables
+- Infrastructure outputs
+- Automated provisioning workflow
+
+---
+
+## Input Variables
+
+| Variable | Description |
+|---|---|
+| aws_region | AWS deployment region |
+| instance_type | EC2 instance type |
+
+---
+
+## Outputs
+
+| Output | Description |
+|---|---|
+| public_ip | Public IP of deployed EC2 instance |
+
+---
+
+## Deployment Steps
 
 ### Prerequisites
-1. Install [Terraform](https://developer.hashicorp.com/terraform/downloads).
-2. Configure your AWS credentials locally using `aws configure`.
 
-### Deployment Steps
+- Install Terraform
+- Configure AWS CLI credentials
 
-1. **Initialize Terraform** (Downloads providers and modules):
-   ```bash
-   terraform init
-   terraform validate
+```bash
+aws configure
+```
 
-   **Generate Execution Plan** (Review what will be created):
-   ```bash
-   terraform plan
-   terraform apply -auto-approve
+### Initialize Terraform
 
+```bash
+terraform init
+terraform validate
+```
 
+### Review Execution Plan
 
-   **Destroy Infrastructure** (Clean up resources to avoid costs):
-   ```bash
-   terraform destroy -auto-approve
+```bash
+terraform plan
+```
+
+### Deploy Infrastructure
+
+```bash
+terraform apply -auto-approve
+```
+
+### Destroy Infrastructure
+
+```bash
+terraform destroy -auto-approve
+```
+
+---
+
+## Future Improvements
+
+- Load Balancer integration
+- Multi-instance deployment
+- CloudWatch monitoring
+- Remote Terraform state management
+
+---
+<!-- 
+## Deployment Preview
+
+_Add screenshots here after deployment (AWS Console or Terraform apply output)._ -->
